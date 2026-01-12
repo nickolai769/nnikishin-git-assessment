@@ -31,3 +31,5 @@ Errors are returned with a human-readable message and a machine-readable error c
 This makes it easier to debug issues and integrate with other systems.
 
 This setup demonstrates a clean and maintainable error handling pattern.
+
+Node.js is required to run this aplication
