@@ -1,4 +1,4 @@
-# Project Setup and Authentication Usage
+# Project Setup and Data Validation
 
 ## Prerequisites
 - Node.js 18 or higher
@@ -17,15 +17,16 @@ Start the application using Node.js:
 
 node src/main.js
 
-## Authentication Flow
+## Data Validation
 
-The application demonstrates a simple login flow.
+The application validates user input before processing.
 
-Sample credentials:
-- Username: admin
-- Password: password123
+Validation rules:
+- Username is required
+- Email must be in a valid format
+- Password must be at least 6 characters long
 
-If valid credentials are provided, the application prints a success message and a mock authentication token.
-If credentials are invalid, an error message is displayed.
+If validation fails, an error message is printed.
+If validation succeeds, the application continues processing the data.
 
-This setup is for demonstration purposes only and does not connect to a real authentication service.
+This validation layer helps prevent invalid data from entering the system.

@@ -1,28 +1,27 @@
-// Authentication utilities
+// Input validation utilities
 
-export function validateCredentials(username, password) {
-  if (!username || !password) {
-    return { valid: false, error: "Username and password are required" };
+export function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+export function isStrongPassword(password) {
+  if (!password) return false;
+  return password.length >= 6;
+}
+
+export function validateUserInput(username, email, password) {
+  if (!username || !email || !password) {
+    return { valid: false, error: "All fields are required" };
   }
 
-  if (password.length < 6) {
+  if (!isValidEmail(email)) {
+    return { valid: false, error: "Invalid email format" };
+  }
+
+  if (!isStrongPassword(password)) {
     return { valid: false, error: "Password must be at least 6 characters long" };
   }
 
   return { valid: true };
-}
-
-export function login(username, password) {
-  const validation = validateCredentials(username, password);
-
-  if (!validation.valid) {
-    throw new Error(validation.error);
-  }
-
-  // Simulated authentication logic
-  if (username === "admin" && password === "password123") {
-    return { success: true, token: "fake-jwt-token" };
-  }
-
-  throw new Error("Invalid username or password");
 }

@@ -1,18 +1,21 @@
-// Main application entry point
+// Main application entry point with data validation
 
-import { login } from './utils.js';
+import { validateUserInput } from './utils.js';
 
 function runApp() {
   const username = "admin";
+  const email = "admin@example.com";
   const password = "password123";
 
-  try {
-    const result = login(username, password);
-    console.log("Login successful!");
-    console.log("Token:", result.token);
-  } catch (error) {
-    console.error("Login failed:", error.message);
+  const validation = validateUserInput(username, email, password);
+
+  if (!validation.valid) {
+    console.error("Validation failed:", validation.error);
+    return;
   }
+
+  console.log("Validation successful!");
+  console.log("User input is valid and ready for processing.");
 }
 
 runApp();
