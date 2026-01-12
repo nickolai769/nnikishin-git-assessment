@@ -4,7 +4,7 @@ import { AppError, safeExecute } from './utils.js';
 
 function login(username, password) {
   if (!username || !password) {
-    throw new AppError("Username and password are required", "AUTH_MISSING_CREDENTIALS");
+    throw new AppError("User name and password are required", "AUTH_MISSING_CREDENTIALS");
   }
 
   if (password.length < 6) {
