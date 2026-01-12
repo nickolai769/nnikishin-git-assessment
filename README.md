@@ -1,0 +1,1 @@
+# nnikishin-git-assessment
