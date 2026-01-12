@@ -1,21 +1,36 @@
-// Main application entry point with data validation
+// Main application entry point with error handling
 
-import { validateUserInput } from './utils.js';
+import { AppError, safeExecute } from './utils.js';
+
+function login(username, password) {
+  if (!username || !password) {
+    throw new AppError("Username and password are required", "AUTH_MISSING_CREDENTIALS");
+  }
+
+  if (password.length < 6) {
+    throw new AppError("Password must be at least 6 characters long", "AUTH_WEAK_PASSWORD");
+  }
+
+  if (username !== "admin" || password !== "password123") {
+    throw new AppError("Invalid username or password", "AUTH_INVALID_CREDENTIALS");
+  }
+
+  return { token: "fake-jwt-token" };
+}
 
 function runApp() {
   const username = "admin";
-  const email = "admin@example.com";
   const password = "password123";
 
-  const validation = validateUserInput(username, email, password);
+  const result = safeExecute(() => login(username, password));
 
-  if (!validation.valid) {
-    console.error("Validation failed:", validation.error);
+  if (!result.success) {
+    console.error("Login failed:", result.message, `(code: ${result.code})`);
     return;
   }
 
-  console.log("Validation successful!");
-  console.log("User input is valid and ready for processing.");
+  console.log("Login successful!");
+  console.log("Token:", result.token);
 }
 
 runApp();

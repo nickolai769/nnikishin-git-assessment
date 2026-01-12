@@ -1,27 +1,33 @@
-// Input validation utilities
+// Error handling utilities
 
-export function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+export class AppError extends Error {
+  constructor(message, code) {
+    super(message);
+    this.name = "AppError";
+    this.code = code;
+  }
 }
 
-export function isStrongPassword(password) {
-  if (!password) return false;
-  return password.length >= 6;
+export function handleError(error) {
+  if (error instanceof AppError) {
+    return {
+      success: false,
+      message: error.message,
+      code: error.code
+    };
+  }
+
+  return {
+    success: false,
+    message: "Unexpected error occurred",
+    code: "UNKNOWN_ERROR"
+  };
 }
 
-export function validateUserInput(username, email, password) {
-  if (!username || !email || !password) {
-    return { valid: false, error: "All fields are required" };
+export function safeExecute(fn) {
+  try {
+    return fn();
+  } catch (error) {
+    return handleError(error);
   }
-
-  if (!isValidEmail(email)) {
-    return { valid: false, error: "Invalid email format" };
-  }
-
-  if (!isStrongPassword(password)) {
-    return { valid: false, error: "Password must be at least 6 characters long" };
-  }
-
-  return { valid: true };
 }

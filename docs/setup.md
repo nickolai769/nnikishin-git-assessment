@@ -1,4 +1,4 @@
-# Project Setup and Data Validation
+# Project Setup and Error Handling
 
 ## Prerequisites
 - Node.js 18 or higher
@@ -17,16 +17,17 @@ Start the application using Node.js:
 
 node src/main.js
 
-## Data Validation
+## Error Handling
 
-The application validates user input before processing.
+The application uses a centralized error handling mechanism.
 
-Validation rules:
-- Username is required
-- Email must be in a valid format
-- Password must be at least 6 characters long
+Handled cases:
+- Missing username or password
+- Weak password (less than 6 characters)
+- Invalid credentials
+- Unexpected runtime errors
 
-If validation fails, an error message is printed.
-If validation succeeds, the application continues processing the data.
+Errors are returned with a human-readable message and a machine-readable error code.
+This makes it easier to debug issues and integrate with other systems.
 
-This validation layer helps prevent invalid data from entering the system.
+This setup demonstrates a clean and maintainable error handling pattern.
